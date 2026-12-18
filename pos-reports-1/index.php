@@ -1,7 +1,9 @@
 <?php
-$database = 'pos_db';
-$username = 'root';
-$password = 'antolin01';
+$host = getenv('MYSQLHOST');
+$port = getenv('MYSQLPORT');
+$database = getenv('MYSQLDATABASE');
+$username = getenv('MYSQLUSER');
+$password = getenv('MYSQLPASSWORD');
 
 function escapeHtml($value) {
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -18,7 +20,7 @@ $message = '';
 
 try {
     $connection = new PDO(
-        "mysql:host=127.0.0.1;port=3306;dbname=$database;charset=utf8mb4",
+        "mysql:host={$host};port={$port};dbname={$database};charset=utf8mb4",
         $username,
         $password,
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
